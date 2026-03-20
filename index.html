@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蚂蚁财富 - 您的理财管家</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo">🐜 蚂蚁财富</div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-tab="home">首页</a>
+                <a href="#" class="nav-item" data-tab="funds">基金</a>
+                <a href="#" class="nav-item" data-tab="stocks">股票</a>
+                <a href="#" class="nav-item" data-tab="portfolio">资产</a>
+                <a href="#" class="nav-item" data-tab="news">资讯</a>
+            </nav>
+            <div class="user-info">
+                <span class="username">jodo</span>
+                <div class="avatar">👤</div>
+            </div>
+        </header>
+
+        <!-- 首页 -->
+        <div class="tab-content active" id="home">
+            <!-- 总资产卡片 -->
+            <div class="asset-card">
+                <div class="asset-header">
+                    <span class="asset-label">总资产 (元)</span>
+                    <span class="eye-toggle">👁️</span>
+                </div>
+                <div class="asset-amount" id="totalAsset">1,286,543.28</div>
+                <div class="asset-change">
+                    <span class="change-value">+12,456.78</span>
+                    <span class="change-rate">+0.98%</span>
+                    <span class="change-period">今日</span>
+                </div>
+            </div>
+
+            <!-- 快捷入口 -->
+            <div class="quick-actions">
+                <div class="action-item">
+                    <div class="action-icon">💰</div>
+                    <span>基金</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">📈</div>
+                    <span>股票</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">💎</div>
+                    <span>黄金</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">🏦</div>
+                    <span>银行</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">🔄</div>
+                    <span>定投</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">📊</div>
+                    <span>组合</span>
+                </div>
+            </div>
+
+            <!-- 资产分布 -->
+            <div class="section">
+                <div class="section-title">资产分布</div>
+                <div class="asset-distribution">
+                    <div class="pie-chart">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#FF6B6B" stroke-width="20" stroke-dasharray="125.6 125.6" stroke-dashoffset="0"/>
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#4ECDC4" stroke-width="20" stroke-dasharray="81.6 169.6" stroke-dashoffset="-125.6"/>
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#FFE66D" stroke-width="20" stroke-dasharray="50.8 200.4" stroke-dashoffset="-207.2"/>
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="#95E1D3" stroke-width="20" stroke-dasharray="31.1 219.1" stroke-dashoffset="-258"/>
+                        </svg>
+                    </div>
+                    <div class="distribution-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background:#FF6B6B"></span>
+                            <span>基金</span>
+                            <span class="legend-value">50%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background:#4ECDC4"></span>
+                            <span>股票</span>
+                            <span class="legend-value">25%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background:#FFE66D"></span>
+                            <span>黄金</span>
+                            <span class="legend-value">15%</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background:#95E1D3"></span>
+                            <span>银行理财</span>
+                            <span class="legend-value">10%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热门基金 -->
+            <div class="section">
+                <div class="section-title">热门基金</div>
+                <div class="fund-list" id="hotFunds"></div>
+            </div>
+
+            <!-- 今日要闻 -->
+            <div class="section">
+                <div class="section-title">今日要闻</div>
+                <div class="news-list" id="homeNews"></div>
+            </div>
+        </div>
+
+        <!-- 基金页面 -->
+        <div class="tab-content" id="funds">
+            <div class="page-header">
+                <h2>基金超市</h2>
+            </div>
+            <div class="filter-bar">
+                <span class="filter-tag active">全部</span>
+                <span class="filter-tag">股票型</span>
+                <span class="filter-tag">混合型</span>
+                <span class="filter-tag">债券型</span>
+                <span class="filter-tag">指数型</span>
+            </div>
+            <div class="fund-list" id="allFunds"></div>
+        </div>
+
+        <!-- 股票页面 -->
+        <div class="tab-content" id="stocks">
+            <div class="page-header">
+                <h2>股票行情</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索股票代码/名称">
+                </div>
+            </div>
+            <div class="market-overview">
+                <div class="market-item">
+                    <div class="market-name">上证指数</div>
+                    <div class="market-price">4004.57</div>
+                    <div class="market-change down">-1.24%</div>
+                </div>
+                <div class="market-item">
+                    <div class="market-name">深证成指</div>
+                    <div class="market-price">14021.46</div>
+                    <div class="market-change down">-0.25%</div>
+                </div>
+                <div class="market-item">
+                    <div class="market-name">创业板指</div>
+                    <div class="market-price">2256.83</div>
+                    <div class="market-change up">+0.15%</div>
+                </div>
+            </div>
+            <div class="section-title">自选股</div>
+            <div class="stock-list" id="watchList"></div>
+            <div class="section-title">涨跌幅榜</div>
+            <div class="stock-list" id="stockRank"></div>
+        </div>
+
+        <!-- 资产页面 -->
+        <div class="tab-content" id="portfolio">
+            <div class="page-header">
+                <h2>我的资产</h2>
+            </div>
+            <div class="portfolio-summary">
+                <div class="portfolio-card">
+                    <div class="portfolio-label">持仓收益</div>
+                    <div class="portfolio-value green">+86,234.56</div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-label">累计收益</div>
+                    <div class="portfolio-value green">+128,765.43</div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">持仓明细</div>
+                <div class="holdings-list" id="holdings"></div>
+            </div>
+            <div class="section">
+                <div class="section-title">历史交易</div>
+                <div class="transaction-list" id="transactions"></div>
+            </div>
+        </div>
+
+        <!-- 资讯页面 -->
+        <div class="tab-content" id="news">
+            <div class="page-header">
+                <h2>财经资讯</h2>
+            </div>
+            <div class="news-tabs">
+                <span class="news-tab active">推荐</span>
+                <span class="news-tab">基金</span>
+                <span class="news-tab">股票</span>
+                <span class="news-tab">宏观</span>
+            </div>
+            <div class="news-list-full" id="allNews"></div>
+        </div>
+
+        <!-- 基金详情弹窗 -->
+        <div class="modal" id="fundModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalFundName">基金名称</h3>
+                    <span class="modal-close">&times;</span>
+                </div>
+                <div class="modal-body" id="modalFundContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
